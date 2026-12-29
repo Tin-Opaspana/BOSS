@@ -1,0 +1,10 @@
+# โฮสต์ฟรีบน Render: New > Blueprint > เลือก repo นี้
+services:
+  - type: web
+    name: chan-khue-boss
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev --omit=optional
+    startCommand: npm start
+    healthCheckPath: /

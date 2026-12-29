@@ -9,7 +9,9 @@ const { Game, BOARD, DEAL_CARDS, CLAN_INFO, CLANS, HAND_LIMIT, VARIANTS } = requ
 
 const PORT = Number(process.env.PORT || 3000);
 // ลิงก์สาธารณะสำหรับเพื่อน: ตั้งเองด้วย PUBLIC_URL หรือให้ server เปิด cloudflared แล้วจับลิงก์เอง
-let publicUrl = process.env.PUBLIC_URL ? process.env.PUBLIC_URL.replace(/\/+$/, '') : null;
+// บน Render มีลิงก์ถาวรให้อยู่แล้ว (RENDER_EXTERNAL_URL) จึงไม่เปิด tunnel
+const fixedUrl = process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL;
+let publicUrl = fixedUrl ? fixedUrl.replace(/\/+$/, '') : null;
 let tunnelState = publicUrl ? 'manual' : 'off'; // off | starting | connecting | ready | unverified | missing | failed | manual | disabled
 
 const app = express();
@@ -34,7 +36,7 @@ async function cloudflaredBin() {
 
 async function startTunnel() {
   if (process.env.TUNNEL === 'off' && !publicUrl) tunnelState = 'disabled';
-  if (publicUrl || process.env.TUNNEL === 'off') return;
+  if (publicUrl || process.env.RENDER || process.env.TUNNEL === 'off') return;
   const { spawn } = require('child_process');
   tunnelState = 'starting';
   const bin = await cloudflaredBin();
