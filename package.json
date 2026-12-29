@@ -1,0 +1,21 @@
+{
+  "name": "im-the-boss-online",
+  "version": "1.0.0",
+  "description": "ฉันคือบอส! — เกมเจรจาดีลออนไลน์ เล่นกับเพื่อนผ่านเว็บ (ตามกติกา I'm the Boss ของ Sid Sackson)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/sim.js 300 && node test/socket-test.js"
+  },
+  "dependencies": {
+    "cloudflared": "^0.7.3",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

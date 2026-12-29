@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ฉันคือบอส!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Taviraj:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- หน้าแรก -->
+  <section id="screen-home" class="screen">
+    <div class="home">
+      <h1 class="logo">ฉันคือ<span>บอส!</span></h1>
+      <p class="tagline">ตามคู่มือ อย่าซ่ากับบอส! — ปิดดีล ต่อรองแบ่งเงิน แย่งเป็นบอส เล่นกับเพื่อน 3–6 คน</p>
+      <label class="field">
+        <span>ชื่อของคุณ</span>
+        <input id="in-name" maxlength="16" autocomplete="nickname" placeholder="เช่น Plus">
+      </label>
+      <div class="home-actions">
+        <button id="btn-create" class="btn primary">สร้างห้องใหม่</button>
+        <div class="join-row">
+          <input id="in-code" maxlength="4" placeholder="รหัสห้อง" autocapitalize="characters">
+          <button id="btn-join" class="btn">เข้าห้อง</button>
+        </div>
+      </div>
+      <p id="home-err" class="err" role="alert"></p>
+      <button class="link" data-open-rules>อ่านกติกาก่อนเล่น</button>
+    </div>
+  </section>
+
+  <!-- ล็อบบี้ -->
+  <section id="screen-lobby" class="screen" hidden>
+    <div class="lobby">
+      <div class="lobby-head">
+        <div>
+          <p class="muted">รหัสห้อง</p>
+          <p id="lobby-code" class="room-code"></p>
+        </div>
+        <button id="btn-copy" class="btn">คัดลอกลิงก์ชวนเพื่อน</button>
+      </div>
+      <p id="lobby-link" class="invite"></p>
+      <h2>ผู้เล่นในห้อง</h2>
+      <ul id="lobby-members" class="members"></ul>
+      <div id="lobby-settings" class="settings"></div>
+      <p id="lobby-hint" class="muted"></p>
+      <div class="lobby-actions">
+        <button id="btn-start" class="btn primary">เริ่มเกม</button>
+        <button class="link" data-open-rules>กติกา</button>
+        <button class="link" data-leave>ออกจากห้อง</button>
+      </div>
+      <p id="lobby-err" class="err" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- เกม -->
+  <section id="screen-game" class="screen" hidden>
+    <header class="topbar">
+      <div class="brand">ฉันคือ<span>บอส!</span></div>
+      <div id="top-stats" class="top-stats"></div>
+      <div class="top-actions">
+        <button class="link" data-open-rules>กติกา</button>
+        <button class="link" id="btn-to-lobby" hidden>จบเกม กลับล็อบบี้</button>
+        <button class="link" data-leave>ออกจากห้อง</button>
+        <span id="top-room" class="muted"></span>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <main class="table">
+      <div class="board-col">
+        <div id="board" class="board">
+          <div id="desk" class="desk"></div>
+        </div>
+        <div id="neg" class="neg" hidden></div>
+      </div>
+      <aside class="side">
+        <ul id="players" class="players"></ul>
+        <div class="ledger">
+          <ol id="feed" class="feed"></ol>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-in" maxlength="300" placeholder="คุยต่อรองตรงนี้…" autocomplete="off">
+            <button class="btn small">ส่ง</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="handbar">
+      <div id="hand-actions" class="hand-actions"></div>
+      <div id="hand" class="hand"></div>
+    </footer>
+
+    <div id="alert" class="alert" hidden></div>
+    <div id="stamp-layer" class="stamp-layer" aria-live="polite"></div>
+    <div id="toast" class="toast" role="status"></div>
+  </section>
+
+  <dialog id="dlg-rules" class="dlg">
+    <form method="dialog" class="dlg-close"><button class="btn small">ปิด</button></form>
+    <div class="rules">
+      <h2>เล่นยังไง</h2>
+      <p>ตามคู่มือ <i>อย่าซ่ากับบอส! (I'm the Boss!)</i> — จบเกมใครมีเงินเยอะสุดชนะ</p>
+
+      <h3>คำที่ต้องรู้</h3>
+      <ul>
+        <li><b>ทีมนักลงทุน</b> — มี 6 ทีม ♥แดง ♠ฟ้า ★เหลือง ♣เขียว ♦ส้ม ▲ม่วง ทุกคนได้แผ่นป้ายทีมตั้งแต่เริ่ม (ดูใต้ชื่อ) เล่น 3 คนได้คนละ 2 ทีม เล่น 4–5 คน ทีมที่เหลือยังไม่มีใครคุม</li>
+        <li><b>ดีล</b> — ช่องบนกระดาน ใช้ 2–5 ทีม แถวบน = ต้องมี, “+2” = ต้องมีเพิ่มอีก 2 ทีมจากแถวล่าง ยิ่งใช้หลายทีมยิ่งได้เงินเยอะ</li>
+        <li><b>มูลค่าดีล</b> — ขึ้นตามแผ่นป้ายดีลใบบนสุด (#1 = $2M ไปจนถึง #15) ยิ่งเล่นไป ดีลยิ่งได้เงินเยอะ</li>
+      </ul>
+
+      <h3>ตาของคุณ</h3>
+      <p>เลือก <b>เปิดดีลช่องที่เหรียญ $ อยู่</b> หรือ <b>ทอยเต๋า</b> ให้เหรียญเดินไปช่องว่างถัดไป แล้วเลือกเปิดดีลช่องใหม่ หรือ <b>จั่วการ์ด 3 ใบ</b> (ถือได้ไม่เกิน 12 ใบ เกินต้องทิ้งหรือเล่นซื้อตัว 3 ใบ)</p>
+      <p>ช่วงต้นเกมควรจั่วการ์ดเก็บไว้ก่อน จะได้มีไว้ป่วนหรือป้องกันตัว</p>
+
+      <h3>มาเจรจากันเถอะ!</h3>
+      <p>คนเปิดดีลคือ <b>บอส</b> ทีมที่บอสถือแผ่นป้ายอยู่ร่วมดีลอัตโนมัติ ที่ขาดลงการ์ดทีมแทนได้ (การ์ดทีมสีละ 4 ใบ) หรือเจรจาซื้อจากเพื่อน เพื่อนที่มีแผ่นป้ายหรือการ์ดทีมที่ต้องใช้ เรียกเงินจากดีลนี้ได้ บอสกด “ตกลง” ถ้ายอมจ่าย</p>
+      <p>จ่ายเงินหลังปิดดีลเท่านั้น ห้ามจ่ายล่วงหน้า การ์ดทีมที่ลงโต๊ะแล้วเก็บคืนไม่ได้จนจบการเจรจา</p>
+
+      <h3>การ์ดอิทธิพล (ใช้ได้ตลอดตอนเจรจา ไม่ต้องรอตา)</h3>
+      <ul>
+        <li><b>ทีม</b> (24) — ใช้แทนทีมนั้นในดีล</li>
+        <li><b>เดินทาง</b> (21) — ส่งแผ่นป้ายหรือการ์ดทีมที่สีตรงกันไปเดินทาง ดีลนี้ใช้ไม่ได้ (การ์ดสีเทา 3 ใบใช้กับทุกทีม)</li>
+        <li><b>ซื้อตัว</b> (33) — ต้องเล่น 3 ใบพร้อมกัน ขโมยแผ่นป้ายทีมของคนอื่นมาเป็นของเรา (เล่น 4–5 คน ต้องเอาแผ่นป้ายข้างกระดานก่อน) ขโมยการ์ดทีมไม่ได้</li>
+        <li><b>บอส</b> (10) — “อย่าซ่ากับบอส!” แย่งเป็นบอสของดีลนี้ ตาถัดไปเป็นของคนทางซ้ายของบอสคนสุดท้าย</li>
+        <li><b>หยุด</b> (10) — ยกเลิกการ์ดเดินทาง / บอส / ซื้อตัว ที่เพิ่งเล่น ใช้หยุดทับหยุดไม่ได้ เล่นช่วยคนอื่นก็ได้</li>
+      </ul>
+      <p>ในเว็บนี้ พอมีคนใช้การ์ดเดินทาง / บอส / ซื้อตัว จะมีหน้าต่างเด้งกลางจอ ใครมีการ์ดหยุดกดได้ ถ้าทุกคนกด “ปล่อยผ่าน” การ์ดมีผลทันที</p>
+
+      <h3>ปิดการเจรจา</h3>
+      <p>ทีมครบเมื่อไร บอสกด “ปิดดีล” (นับครั้งที่หนึ่ง… นับครั้งที่สอง…) ระหว่างนับยังป่วนได้ พอปิดแล้วธนาคารจ่าย <b>จำนวนปันผลของช่อง × มูลค่าบนแผ่นป้ายดีลใบบนสุด</b> ให้บอส แล้วบอสจ่ายเพื่อนตามที่ตกลง ช่องนั้นปิดถาวร</p>
+      <p>ถ้าปิดไม่ได้ บอสกด “ยกเลิกดีล” การ์ดทีมคืนมือ การ์ดอื่นลงกองทิ้ง ตาไปคนทางซ้าย</p>
+
+      <h3>จบเกม</h3>
+      <p>หลังปิดดีล #10 เป็นต้นไป ทอยเต๋าทุกครั้ง ถ้าออกเลขที่อยู่หลังแผ่นป้ายดีล (#10 = 1, #11 = 1–2 … #14 = 1–5) เกมจบทันที ครบ #15 จบแน่นอน</p>
+
+      <h3>กติกาพิเศษ</h3>
+      <p>เจ้าของห้องเปิดได้ในล็อบบี้ เช่น ลำดับเล่นไม่เปลี่ยนเมื่อมีคนใช้การ์ดบอส, ถือการ์ด 10 ใบขึ้นไปต้องเปิดดีล, เกมสั้น ฯลฯ</p>
+    </div>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
